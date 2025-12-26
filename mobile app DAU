@@ -1,0 +1,61 @@
+# Mobile App Daily Active User (DAU) Analysis
+# Subject: Statistics (Minor 1)
+
+import matplotlib.pyplot as plt
+
+# -----------------------------
+# Step 1: DAU Dataset
+# -----------------------------
+days = list(range(1, 11))
+dau = [1200, 1250, 1300, 1280, 1350, 1400, 1450, 1500, 1480, 1550]
+
+# -----------------------------
+# Step 2: Calculate Growth Rate
+# -----------------------------
+growth_rate = [0]  # First day has no previous day for comparison
+
+for i in range(1, len(dau)):
+    rate = ((dau[i] - dau[i-1]) / dau[i-1]) * 100
+    growth_rate.append(rate)
+
+# -----------------------------
+# Step 3: Display DAU & Growth
+# -----------------------------
+print("Day\tDAU\tGrowth Rate (%)")
+print("-" * 30)
+
+for i in range(len(days)):
+    print(f"{days[i]}\t{dau[i]}\t{growth_rate[i]:.2f}")
+
+# -----------------------------
+# Step 4: Line Plot for DAU Trend
+# -----------------------------
+plt.figure()
+plt.plot(days, dau, marker='o')
+plt.xlabel("Days")
+plt.ylabel("Daily Active Users")
+plt.title("Daily Active User (DAU) Trend")
+plt.grid(True)
+plt.show()
+
+# -----------------------------
+# Step 5: Line Plot for Growth Rate
+# -----------------------------
+plt.figure()
+plt.plot(days, growth_rate, marker='o')
+plt.xlabel("Days")
+plt.ylabel("Growth Rate (%)")
+plt.title("Daily Growth Rate of Active Users")
+plt.grid(True)
+plt.show()
+
+# -----------------------------
+# Step 6: User Retention Insight
+# -----------------------------
+average_growth = sum(growth_rate[1:]) / (len(growth_rate) - 1)
+
+print("\nUser Retention Insight:")
+if average_growth > 0:
+    print("The app shows positive user retention with increasing DAU.")
+else:
+    print("The app shows declining user retention.")
